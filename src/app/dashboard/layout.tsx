@@ -104,19 +104,22 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <DropdownMenuLabel className="font-headline">My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
-                    <Link href="/dashboard/settings" className="cursor-pointer w-full flex items-center">
+                    <Link href="/dashboard/settings" className="w-full flex items-center">
                       <UserIcon className="mr-2 h-4 w-4" />
                       <span>Profile Details</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link href="/dashboard/settings" className="cursor-pointer w-full flex items-center">
+                    <Link href="/dashboard/settings" className="w-full flex items-center">
                       <SettingsIcon className="mr-2 h-4 w-4" />
                       <span>Settings</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => logout()} className="text-destructive focus:bg-destructive/10 cursor-pointer">
+                  <DropdownMenuItem 
+                    onSelect={() => logout()} 
+                    className="text-destructive focus:bg-destructive/10 cursor-pointer"
+                  >
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Sign Out</span>
                   </DropdownMenuItem>
