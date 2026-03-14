@@ -5,9 +5,10 @@ import { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuthStore } from '@/lib/auth-store';
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger } from '@/components/ui/sidebar';
-import { LayoutDashboard, Building2, Users, BarChart3, Settings, LogOut, Search, Bell } from 'lucide-react';
+import { LayoutDashboard, Building2, Users, BarChart3, Settings, LogOut, Search, Bell, User as UserIcon, Settings as SettingsIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -85,16 +86,42 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-card"></span>
               </Button>
               <div className="h-8 w-px bg-border/40 mx-2"></div>
-              <div className="flex items-center gap-3">
-                <div className="text-right hidden sm:block">
-                  <p className="text-sm font-semibold">{currentUser.username}</p>
-                  <p className="text-xs text-muted-foreground">Global Admin</p>
-                </div>
-                <Avatar className="h-10 w-10 border-2 border-primary/20">
-                  <AvatarImage src="https://picsum.photos/seed/user42/100/100" />
-                  <AvatarFallback className="bg-primary/10 text-primary">{currentUser.username.substring(0, 2).toUpperCase()}</AvatarFallback>
-                </Avatar>
-              </div>
+              
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="flex items-center gap-3 px-2 h-12 hover:bg-primary/5 focus-visible:ring-0 transition-all">
+                    <div className="text-right hidden sm:block">
+                      <p className="text-sm font-semibold">{currentUser.username}</p>
+                      <p className="text-xs text-muted-foreground">Global Admin</p>
+                    </div>
+                    <Avatar className="h-9 w-9 border-2 border-primary/20">
+                      <AvatarImage src="https://picsum.photos/seed/user42/100/100" />
+                      <AvatarFallback className="bg-primary/10 text-primary">{currentUser.username.substring(0, 2).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56 mt-1">
+                  <DropdownMenuLabel className="font-headline">My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/dashboard/settings" className="cursor-pointer w-full flex items-center">
+                      <UserIcon className="mr-2 h-4 w-4" />
+                      <span>Profile Details</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/dashboard/settings" className="cursor-pointer w-full flex items-center">
+                      <SettingsIcon className="mr-2 h-4 w-4" />
+                      <span>Settings</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => logout()} className="text-destructive focus:bg-destructive/10 cursor-pointer">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Sign Out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </header>
 
