@@ -47,18 +47,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <SidebarMenu>
               {navigation.map((item) => (
                 <SidebarMenuItem key={item.name}>
-                  <Link href={item.href} passHref legacyBehavior>
-                    <SidebarMenuButton 
-                      asChild
-                      tooltip={item.name} 
-                      isActive={pathname === item.href}
-                    >
-                      <a>
-                        <item.icon />
-                        <span>{item.name}</span>
-                      </a>
-                    </SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton 
+                    asChild
+                    tooltip={item.name} 
+                    isActive={pathname === item.href}
+                  >
+                    <Link href={item.href}>
+                      <item.icon />
+                      <span>{item.name}</span>
+                    </Link>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
